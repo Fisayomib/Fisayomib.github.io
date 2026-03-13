@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Risk Management Configuration
+#  These values are enforced as hard limits — never bypassed.
+# ─────────────────────────────────────────────────────────────────────
+
+# ── Per-Trade Risk ────────────────────────────────────────────────────
+# Percentage of account equity to risk per trade
+risk_per_trade_pct: 1.0          # Default: 1%
+min_risk_per_trade_pct: 0.5      # Tier 3 (low confidence) trades
+max_risk_per_trade_pct: 2.0      # Tier 1 (high confidence) trades
+
+# ── Risk-Reward ───────────────────────────────────────────────────────
+min_risk_reward_ratio: 2.0       # Never take a trade below 1:2 RR
+target_risk_reward_ratio: 3.0    # Ideal target for high-quality setups
+
+# ── Account Drawdown Limits ───────────────────────────────────────────
+# Daily loss limit as % of account equity at start of day
+max_daily_loss_pct: 3.0
+
+# Maximum account drawdown before all trading is halted
+# System locks and requires manual restart after this is breached
+max_account_drawdown_pct: 8.0
+
+# Warning threshold — alerts sent but trading continues
+drawdown_warning_pct: 5.0
+
+# ── Position Limits ───────────────────────────────────────────────────
+# Maximum number of open positions at any time
+max_simultaneous_trades: 3
+
+# Maximum number of open positions per symbol
+max_trades_per_symbol: 1
+
+# ── Spread Protection ─────────────────────────────────────────────────
+# Multiplier applied to avg_spread_pips — if current spread exceeds this, reject
+max_spread_multiplier: 2.5
+
+# ── Correlation Limits ────────────────────────────────────────────────
+# Do not open new trade if correlation with existing position exceeds this
+# EURUSD and GBPUSD are typically highly correlated
+max_correlation_threshold: 0.80
+
+# ── Stop Loss / Take Profit ───────────────────────────────────────────
+# Minimum SL distance in pips (prevents unrealistically tight stops)
+min_sl_pips:
+  EURUSD: 8
+  GBPUSD: 10
+  XAUUSD: 150
+
+# Maximum SL distance in pips (prevents oversized risk zones)
+max_sl_pips:
+  EURUSD: 80
+  GBPUSD: 100
+  XAUUSD: 1500
+
+# ── Partial Profit Taking ─────────────────────────────────────────────
+partial_close:
+  enabled: true
+  # Close this % of position when price reaches 1:1 RR
+  close_pct_at_1r: 50
+  # Move SL to breakeven after partial close
+  move_sl_to_be: true
+
+# ── Trailing Stop ─────────────────────────────────────────────────────
+trailing_stop:
+  enabled: false          # Enable after system is proven stable
+  activation_rr: 1.5      # Activate trail after 1.5R
+  trail_distance_pips:
+    EURUSD: 15
+    GBPUSD: 18
+    XAUUSD: 250
+
+# ── Circuit Breaker Conditions ────────────────────────────────────────
+# These conditions immediately halt all trading
+circuit_breakers:
+  - daily_loss_limit_reached
+  - account_drawdown_exceeded
+  - broker_connection_failed
+  - data_feed_unreliable
+  - system_error_detected
+  - market_closed

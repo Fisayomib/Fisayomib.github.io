@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Broker Configuration
+#  Sensitive credentials are loaded from .env, not stored here.
+# ─────────────────────────────────────────────────────────────────────
+
+# Active broker: mt5 | oanda | paper
+active_broker: paper
+
+# ── MetaTrader 5 ──────────────────────────────────────────────────────
+mt5:
+  # Credentials loaded from env: MT5_LOGIN, MT5_PASSWORD, MT5_SERVER
+  # Terminal path loaded from env: MT5_PATH
+  timeout_ms: 10000            # Connection timeout in milliseconds
+  max_retries: 3               # Max reconnection attempts
+  retry_delay_seconds: 5       # Delay between retries
+
+  # Magic number — identifies orders placed by this bot
+  magic_number: 20250101
+
+  # Order execution settings
+  deviation: 10                # Max price deviation in points (slippage control)
+  filling_mode: "ioc"          # ioc (immediate-or-cancel) | fok | return
+
+# ── OANDA ─────────────────────────────────────────────────────────────
+oanda:
+  # Credentials loaded from env: OANDA_ACCOUNT_ID, OANDA_API_KEY
+  # Environment loaded from env: OANDA_ENVIRONMENT (practice | live)
+  timeout_seconds: 10
+  max_retries: 3
+  retry_delay_seconds: 5
+
+# ── Paper Trading Broker ──────────────────────────────────────────────
+paper:
+  # Starting balance in USD
+  starting_balance: 10000.0
+
+  # Data source for paper trading
+  # Options: yfinance | csv | synthetic
+  data_source: yfinance
+
+  # For csv source: directory containing MT5-exported CSV files
+  # Expected filename format: EURUSD_M1.csv, GBPUSD_H1.csv, etc.
+  csv_directory: data/historical
+
+  # Simulated execution settings
+  simulated_spread_multiplier: 1.2    # Add 20% to avg spread for realism
+  simulated_slippage_pips: 0.5        # Average slippage on market orders
+  simulated_commission_per_lot: 0.0   # Commission per lot (0 for spread-only)

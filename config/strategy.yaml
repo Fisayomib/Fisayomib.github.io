@@ -1,0 +1,94 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Strategy Configuration
+#  Controls SMC detection parameters and AI scoring weights.
+# ─────────────────────────────────────────────────────────────────────
+
+# ── Structure Analysis ────────────────────────────────────────────────
+structure:
+  # Number of candles to look back when detecting swing highs/lows
+  swing_lookback: 5
+  # Minimum candles between two swing points to consider them distinct
+  min_swing_distance: 3
+  # Timeframes used to determine higher-timeframe (HTF) bias
+  htf_bias_timeframes: [H4, H1]
+  # Timeframes used for entry-level structure
+  entry_timeframes: [M15, M5]
+
+# ── Regime Classification ─────────────────────────────────────────────
+regime:
+  # ADX threshold for trend vs ranging classification
+  adx_trend_threshold: 25
+  adx_ranging_threshold: 20
+  adx_period: 14
+  # ATR multiplier — if ATR > avg_ATR * multiplier, classify as high volatility
+  high_volatility_atr_multiplier: 1.8
+  atr_period: 14
+  atr_avg_period: 20
+
+# ── Order Block Detection ─────────────────────────────────────────────
+order_blocks:
+  # Minimum body size as % of total candle range for valid OB candle
+  min_body_pct: 0.4
+  # Minimum number of candles in the resulting impulse move
+  min_impulse_candles: 3
+  # An OB is considered mitigated when price wicks into this % of its body
+  mitigation_threshold_pct: 0.5
+  # Maximum age of an active OB in candles (older OBs get lower scores)
+  max_age_candles: 100
+
+# ── Fair Value Gap Detection ──────────────────────────────────────────
+fair_value_gaps:
+  # Minimum FVG size in pips to be considered significant
+  min_size_pips:
+    EURUSD: 3
+    GBPUSD: 4
+    XAUUSD: 50
+  # An FVG is considered filled when price trades into this % of its range
+  fill_threshold_pct: 0.5
+  max_age_candles: 50
+
+# ── Liquidity Levels ──────────────────────────────────────────────────
+liquidity:
+  # How many candles to look back when identifying equal highs/lows
+  equal_hl_lookback: 30
+  # Maximum pip difference for two highs/lows to be considered "equal"
+  equal_hl_tolerance_pips:
+    EURUSD: 3
+    GBPUSD: 4
+    XAUUSD: 50
+  # Session levels (previous session H/L are tracked automatically)
+  track_session_levels: true
+
+# ── AI Confluence Scoring Weights ────────────────────────────────────
+# Must sum to 100
+scoring_weights:
+  htf_trend_alignment: 20      # Is trade direction aligned with H4/H1 bias?
+  structure_confirmation: 20   # Is there a clear BOS/CHoCH supporting the trade?
+  smc_pattern_quality: 25      # Order block + FVG + liquidity sweep confluence
+  session_timing: 15           # Is this a high-quality trading session/time?
+  historical_win_rate: 10      # Past win rate for this setup type at similar POIs
+  spread_and_liquidity: 10     # Is spread normal? Is market liquid?
+
+# ── Confidence Thresholds ─────────────────────────────────────────────
+confidence:
+  # Minimum score to pass to LLM reasoning (below this = auto-reject)
+  min_score_for_llm: 65
+  # Minimum LLM-adjusted score to proceed to risk management
+  min_score_for_execution: 70
+
+  # Position size tiers based on confidence
+  tier_1_min_score: 90         # Full position (max_risk_per_trade_pct)
+  tier_2_min_score: 75         # 50% of max risk
+  tier_3_min_score: 65         # 25% of max risk (or skip entirely)
+
+# ── Session Quality Scores ────────────────────────────────────────────
+# Base score contribution for each session (used in session_timing weight)
+session_scores:
+  london_ny_overlap: 100       # Best liquidity (13:00-17:00 UTC)
+  london_open: 90              # High quality (08:00-10:00 UTC)
+  new_york_open: 85            # High quality (13:00-15:00 UTC)
+  london: 70                   # Good quality
+  new_york: 70                 # Good quality
+  tokyo: 40                    # Lower quality for Forex majors
+  sydney: 30                   # Low quality for Forex majors
+  dead_zone: 10                # 22:00-00:00 UTC — avoid
