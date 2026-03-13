@@ -1,0 +1,105 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Global Trading Settings
+# ─────────────────────────────────────────────────────────────────────
+
+# Trading mode override (can also be set via env var TRADING_MODE)
+# Options: paper | live | backtest
+mode: paper
+
+# ── Symbols ───────────────────────────────────────────────────────────
+symbols:
+  - name: EURUSD
+    display_name: "EUR/USD"
+    pip_size: 0.0001           # 1 pip value
+    pip_value_per_lot: 10.0    # USD value of 1 pip per standard lot
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    avg_spread_pips: 1.2       # Typical spread during London/NY session
+    max_spread_pips: 4.0       # Above this → reject trade / alert
+
+  - name: GBPUSD
+    display_name: "GBP/USD"
+    pip_size: 0.0001
+    pip_value_per_lot: 10.0
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    avg_spread_pips: 1.5
+    max_spread_pips: 5.0
+
+  - name: XAUUSD
+    display_name: "XAU/USD (Gold)"
+    pip_size: 0.01             # Gold: 1 pip = $0.01
+    pip_value_per_lot: 1.0     # $1 per pip per standard lot
+    min_lot: 0.01
+    max_lot: 50.0
+    lot_step: 0.01
+    avg_spread_pips: 25.0      # Gold spread is wider (in pips)
+    max_spread_pips: 80.0
+
+# ── Timeframes ────────────────────────────────────────────────────────
+timeframes:
+  - M1
+  - M5
+  - M15
+  - H1
+  - H4
+
+# Number of historical candles to load on startup per symbol/timeframe
+candle_history_count: 500
+
+# ── Polling Intervals (seconds) ───────────────────────────────────────
+# How often to check for new closed candles per timeframe
+poll_intervals:
+  M1: 10
+  M5: 30
+  M15: 60
+  H1: 300
+  H4: 900
+
+# ── Trading Sessions ──────────────────────────────────────────────────
+# Times in UTC
+sessions:
+  sydney:
+    open: "21:00"
+    close: "06:00"
+  tokyo:
+    open: "00:00"
+    close: "09:00"
+  london:
+    open: "08:00"
+    close: "17:00"
+  new_york:
+    open: "13:00"
+    close: "22:00"
+
+# Sessions during which trading is permitted
+# Highest quality: London and London/NY overlap
+allowed_sessions:
+  - london
+  - new_york
+
+# ── Data Validation ───────────────────────────────────────────────────
+data_validation:
+  # Max time (seconds) since last candle before feed is considered stale
+  max_feed_staleness_seconds: 120
+  # Max allowed price deviation from previous candle (%)
+  max_price_deviation_pct: 5.0
+  # Min volume for candle to be considered valid (0 = disabled)
+  min_candle_volume: 0
+
+# ── Human Supervision ─────────────────────────────────────────────────
+supervision:
+  # require_approval: sends alert and waits for human confirmation before trade
+  # autonomous: executes trades without waiting for approval
+  mode: require_approval
+  # Timeout in seconds — if no response, skip the trade
+  approval_timeout_seconds: 60
+
+# ── Dashboard ─────────────────────────────────────────────────────────
+dashboard:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8050
+  debug: false

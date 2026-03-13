@@ -1,0 +1,47 @@
+# ── Core ──────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+PyYAML>=6.0.0
+pydantic>=2.5.0
+
+# ── Data & Technical Analysis ─────────────────────────────────────────
+pandas>=2.1.0
+numpy>=1.26.0
+pandas-ta>=0.3.14b0
+
+# ── Database ──────────────────────────────────────────────────────────
+SQLAlchemy>=2.0.0
+alembic>=1.13.0
+
+# ── Async & Networking ────────────────────────────────────────────────
+aiohttp>=3.9.0
+aiofiles>=23.2.0
+
+# ── Broker Integrations ───────────────────────────────────────────────
+# MetaTrader5 is Windows-only — install manually if on Windows:
+#   pip install MetaTrader5
+# oandapyV20>=0.7.0        # Uncomment for OANDA broker support
+
+# ── AI / LLM ─────────────────────────────────────────────────────────
+anthropic>=0.25.0
+
+# ── Scheduling ────────────────────────────────────────────────────────
+APScheduler>=3.10.0
+
+# ── Logging ───────────────────────────────────────────────────────────
+structlog>=23.3.0
+colorama>=0.4.6          # Coloured console output on Windows
+
+# ── Dashboard ─────────────────────────────────────────────────────────
+dash>=2.14.0
+plotly>=5.18.0
+
+# ── Notifications ─────────────────────────────────────────────────────
+python-telegram-bot>=20.6
+
+# ── Data fetching (paper trading / backtesting) ───────────────────────
+yfinance>=0.2.36
+
+# ── Testing ───────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
